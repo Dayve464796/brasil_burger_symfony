@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4">📊 Dashboard – Brasil Burger</h1>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Commandes du jour</h5>
+                    <p class="card-text fs-3">{{ commandesJour }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Recettes du jour</h5>
+                    <p class="card-text fs-3">{{ recettesJour }} FCFA</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-bg-danger mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Commandes annulées</h5>
+                    <p class="card-text fs-3">{{ commandesAnnulees }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="{{ path('app_commandes') }}" class="btn btn-dark mt-3">
+        📦 Voir toutes les commandes
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des commandes{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4">📦 Liste des commandes</h1>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Client</th>
+                <th>Type</th>
+                <th>État</th>
+                <th>Date</th>
+                <th>Montant</th>
+                <th>Zone</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for commande in commandes %}
+            <tr>
+                <td>{{ commande.id }}</td>
+                <td>{{ commande.client }}</td>
+                <td>{{ commande.typeCommande }}</td>
+                <td>{{ commande.etat }}</td>
+                <td>{{ commande.dateCommande|date('d/m/Y H:i') }}</td>
+                <td>{{ commande.montantTotal }} FCFA</td>
+                <td>{{ commande.zone ? commande.zone.nom : '—' }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7" class="text-center">
+                    Aucune commande trouvée
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {# 🔥 BURGERS LES PLUS VENDUS DU JOUR #}
+    <div class="card mt-4">
+        <div class="card-header bg-dark text-white">
+            🍔 Burgers les plus vendus aujourd’hui
+        </div>
+        <ul class="list-group list-group-flush">
+            {% for item in burgersTop %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <strong>{{ item.burger.nom }}</strong>
+                    <span class="badge bg-warning text-dark">
+                        {{ item.total }} commandes
+                    </span>
+                </li>
+            {% else %}
+                <li class="list-group-item text-center">
+                    Aucun burger vendu aujourd’hui
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+{% endblock %}
